@@ -142,7 +142,7 @@
      godot
      scrcpy
      yubioath-flutter
-     pcscd
+     pcsclite
      vscode
      slack
      helium
