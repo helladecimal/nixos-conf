@@ -35,6 +35,11 @@
 	  home-manager.backupFileExtension = "backup";
           home-manager.extraSpecialArgs = { inherit inputs; };
 	  home-manager.users.hecka = import ./home.nix;
+
+	  home-manager.sharedModules = [
+	    niri.homeModules.niri
+	    noctalia.homeModules.default
+	  ];
 	}
       ];
     };

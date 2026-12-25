@@ -59,6 +59,8 @@
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
   programs.niri.enable = true;
+
+  services.displayManager.defaultSession = "niri";
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "us";
@@ -134,7 +136,7 @@
      wget
      git
      gh
-     kitty
+     alacritty
      bat
 
      prismlauncher
