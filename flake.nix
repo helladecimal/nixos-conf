@@ -2,7 +2,7 @@
   description = "A very basic flake";
 
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     umbriel.url = "github:noctalia-dev/umbriel";
 
     helium = {
@@ -14,12 +14,28 @@
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs"; 
     };
+
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, ... }@inputs: {
     nixosConfigurations.flaketop = nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs; };
-      modules = [ ./configuration.nix ];
+      modules = [ 
+        ./configuration.nix 
+
+	home-manager.nixosModules.home-manager
+
+	{
+	  home-manager.useUserPackages = true;
+	  home-manager.useGlobalPkgs = true;
+	  home-manager.backupFileExtension = "backup";
+	  home-manager.users.hecka = import ./home.nix;
+	}
+      ];
     };
   };
 }
