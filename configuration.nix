@@ -87,15 +87,25 @@
     isNormalUser = true;
     description = "hecka";
     extraGroups = [ "networkmanager" "wheel" ];
+    shell = pkgs.zsh;
     packages = with pkgs; [
       kdePackages.kate
       thunderbird
     ];
   };
 
-  # Install firefox.
-  programs.firefox.enable = true;
   programs.steam.enable = true;
+
+  services.flatpak.enable = true;
+
+  services.syncthing = {
+    enable = true;
+    user = "hecka";
+    dataDir = "/home/hecka";
+  };
+
+  services.tailscale.enable = true;
+  services.pcscd.enable = true;
 
   programs.zsh = {
     enable = true;
@@ -124,7 +134,6 @@
      git
      gh
      kitty
-     flatpak
      bat
 
      prismlauncher
@@ -133,10 +142,9 @@
      godot
      scrcpy
      yubioath-flutter
-     tailscale
+     pcscd
      vscode
      slack
-     syncthing
      helium
 
      fastfetch
