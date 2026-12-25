@@ -24,6 +24,7 @@
   outputs = { self, nixpkgs, home-manager, ... }@inputs: {
     nixosConfigurations.flaketop = nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs; };
+
       modules = [ 
         ./configuration.nix 
 
@@ -33,6 +34,7 @@
 	  home-manager.useUserPackages = true;
 	  home-manager.useGlobalPkgs = true;
 	  home-manager.backupFileExtension = "backup";
+          home-manager.extraSpecialArgs = { inherit inputs; };
 	  home-manager.users.hecka = import ./home.nix;
 	}
       ];
