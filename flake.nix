@@ -3,7 +3,6 @@
 
   inputs = {
     nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
-    umbriel.url = "github:noctalia-dev/umbriel";
 
     helium = {
       url = "github:schembriaiden/helium-browser-nix-flake";
