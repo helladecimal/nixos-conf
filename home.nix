@@ -14,7 +14,9 @@
       general.autostart = [ "noctalia" ];
 
       keybinds = {
-
+	"Mod+Return" = "spawn kitty";
+	"Mod+Q" = "window-close";
+	"Mod" = "spawn noctalia msg panel-toggle launcher";
       };
     };
   };
