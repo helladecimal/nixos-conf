@@ -8,7 +8,6 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      inputs.umbriel.nixosModules.default
     ];
 
   # enable flakes
@@ -59,8 +58,7 @@
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
-  programs.umbriel.enable = true;
-
+  programs.niri.enable = true;
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "us";
