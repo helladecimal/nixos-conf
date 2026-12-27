@@ -10,7 +10,6 @@
     enable = true;
     settings = {
       prefer-no-csd = true;
-      spawn-at-startup = "noctalia";
     };
   };
 
