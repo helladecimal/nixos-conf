@@ -25,8 +25,9 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, niri, ... }@inputs: {
+  outputs = { self, nixpkgs, home-manager, niri, noctalia, ... }@inputs: {
     nixosConfigurations.flaketop = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
       specialArgs = { inherit inputs; };
 
       modules = [ 
