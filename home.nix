@@ -9,7 +9,10 @@
   programs.niri = {
     enable = true;
     settings = {
-      spawn-at-startup = [ "noctalia" "alacritty" ];
+      spawn-at-startup = [ 
+        { argv = ["noctalia"]; }
+	{ argv = ["alacritty"]; }
+      ];
       prefer-no-csd = true;
     };
   };
