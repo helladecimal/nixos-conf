@@ -6,13 +6,18 @@
   home.homeDirectory = "/home/hecka";
   home.stateVersion = "26.11";
   
+  programs.zsh = {
+  enable = true;
+
+  initExtra = "fastfetch";
+
   shellAliases = {
      la = "ls -la";
      ".." = "cd ..";
      vim = "nvim";
      cat = "bat";
   };
-
+  };
   programs.niri = {
     enable = true;
 
