@@ -138,6 +138,7 @@
      gh
      alacritty
      bat
+     localsend
 
      prismlauncher
      vesktop
