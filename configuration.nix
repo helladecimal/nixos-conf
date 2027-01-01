@@ -13,8 +13,30 @@
   # enable flakes
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+  boot.loader.limine = {
+	enable = true;
+	
+	resolution = "1920x1080x32";
+
+	style = {
+		backdrop = "555555";
+		wallpaperStyle = "centered";
+		wallpapers = [ ];
+
+		interface = {
+			resolution = "1920x1080";
+			helpColor = "FFFFFF";
+			brandingColor = "FFFFFF";
+		};
+	};
+  };
+
+  boot.kernelParams = [
+    "quiet"
+  ];
+
   # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = true;
+  # boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
   # Use latest kernel.
